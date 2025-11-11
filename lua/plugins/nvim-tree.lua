@@ -38,7 +38,23 @@ return {
         ignore = false,
       },
     })
+    
+    -- Transparent background for nvim-tree
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "NvimTree",
+      callback = function()
+        vim.cmd([[
+          highlight NvimTreeNormal guibg=NONE ctermbg=NONE
+          highlight NvimTreeNormalNC guibg=NONE ctermbg=NONE
+          highlight NvimTreeEndOfBuffer guibg=NONE ctermbg=NONE
+          highlight NvimTreeVertSplit guibg=NONE ctermbg=NONE
+        ]])
 
+        vim.opt_local.fillchars = { eob = " " }
+      end,
+    })
+
+    -- Auto close when nvim-tree is the last window
     vim.api.nvim_create_autocmd("QuitPre", {
       callback = function()
         local tree_wins = {}
